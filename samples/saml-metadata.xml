@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<md:EntityDescriptor xmlns:md="urn:oasis:names:tc:SAML:2.0:metadata"
+  xmlns:ds="http://www.w3.org/2000/09/xmldsig#"
+  entityID="https://idp.example.com/saml2/metadata"
+  validUntil="2035-12-31T23:59:59Z">
+  <md:IDPSSODescriptor WantAuthnRequestsSigned="false" protocolSupportEnumeration="urn:oasis:names:tc:SAML:2.0:protocol">
+    <md:KeyDescriptor use="signing">
+      <ds:KeyInfo>
+        <ds:X509Data>
+          <ds:X509Certificate>MIIC3jCCAcYCCQCoDmowUgjMYzANBgkqhkiG9w0BAQsFADAxMRgwFgYDVQQDDA9pZHAuZXhhbXBsZS5jb20xFTATBgNVBAoMDEV4YW1wbGUgQ29ycDAeFw0yNjExMjcxNzU5MzdaFw0zNjExMjQxNzU5MzdaMDExGDAWBgNVBAMMD2lkcC5leGFtcGxlLmNvbTEVMBMGA1UECgwMRXhhbXBsZSBDb3JwMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAtxwyrsiM1zn2CZcEchoZa+axTLc1AmfElG+cXNRMCFNGBEfKn2jBXPPMDRP0bPsr1go2JUTUh3svZT8ZFtpdJY4Je0Gho/b4BHCvorRpzJdOGRemiW6DqqAEf6WgKF3yINZBrp+7mXlEbyiXoL/52c5+AUWQr16WWdMDpixaWxgSWDT7RRxzwn5413Qn9G9douPQr5BXEhKfzywcpAXJWtxJxH1k+zODu+FQzDgXsWlzuTUm1mlGG05bMAeEG2ke8eOH4DIfOS58G/IvZd6adC9ckjywvPfrHWyz4vGAf3P7JvKR0khP8FUsygW1k96VTmHilVPL8gHwE3nHT6smrwIDAQABMA0GCSqGSIb3DQEBCwUAA4IBAQCJjQGby/alYicJPbLIyck0IvIg0RXiipYTv9HKQSpzzmJTSDj9d0dAwBWrEtIF+/gtccKTdMLmpuJT9cNNZiTIStlW7wHAbTadTvo43Ki8zTqGzl2Ir4nbQlRa81SM3Ly+ROJ+uC3wwR+hAJ4dizNn2VZepWnvgG9u1QAYn56MlP/C0DU9DMZxXLHmBflT38OApTJxeDo4cVbMZX3O2BMLzPEyaISAzMniqQTH4lPA7jheFRMZx4uAhGcV2lzNNkTTy9ZjNVyHSGTpxeiwRyfNIOc2lhSQ3k5dbcauRJsnqGHQMbYWT+3HeTzNG2bsmZv65saZ13Wu8nJYKfR+/4zV</ds:X509Certificate>
+        </ds:X509Data>
+      </ds:KeyInfo>
+    </md:KeyDescriptor>
+    <ds:SignatureMethod Algorithm="http://www.w3.org/2000/09/xmldsig#rsa-sha1"/>
+    <md:NameIDFormat>urn:oasis:names:tc:SAML:1.1:nameid-format:emailAddress</md:NameIDFormat>
+    <md:SingleSignOnService Binding="urn:oasis:names:tc:SAML:2.0:bindings:HTTP-POST" Location="https://idp.example.com/sso/post"/>
+    <md:SingleSignOnService Binding="urn:oasis:names:tc:SAML:2.0:bindings:HTTP-Redirect" Location="https://idp.example.com/sso/redirect"/>
+    <md:SingleLogoutService Binding="urn:oasis:names:tc:SAML:2.0:bindings:HTTP-Redirect" Location="http://idp.example.com/slo/redirect"/>
+  </md:IDPSSODescriptor>
+</md:EntityDescriptor>

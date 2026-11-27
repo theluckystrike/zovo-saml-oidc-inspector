@@ -1,0 +1,288 @@
+{
+  "name": "zovo-saml-oidc-inspector",
+  "displayName": "SAML 2.0 & OIDC SSO Viewer",
+  "description": "Inspect SAML 2.0 XML metadata, OIDC discovery JSON and JWKS files offline in VS Code: certificates, bindings, expiry dates and security findings.",
+  "version": "0.1.0",
+  "publisher": "zovo",
+  "license": "MIT",
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#0F172A",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/theluckystrike/zovo-saml-oidc-inspector"
+  },
+  "bugs": {
+    "url": "https://github.com/theluckystrike/zovo-saml-oidc-inspector/issues"
+  },
+  "homepage": "https://github.com/theluckystrike/zovo-saml-oidc-inspector#readme",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "saml",
+    "saml2",
+    "oidc",
+    "openid",
+    "jwks",
+    "sso",
+    "x509",
+    "security",
+    "viewer"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onUri",
+    "onCustomEditor:zovo-samloidc.viewer"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "zovo-samloidc.viewer",
+        "displayName": "SAML 2.0 & OIDC SSO Viewer",
+        "selector": [
+          { "filenamePattern": "*saml*.xml" },
+          { "filenamePattern": "*idp-metadata*.xml" },
+          { "filenamePattern": "*sp-metadata*.xml" },
+          { "filenamePattern": "*federationmetadata*.xml" },
+          { "filenamePattern": "*openid-configuration*.json" },
+          { "filenamePattern": "*jwks*.json" }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "zovoSamloidc.openWith",
+        "title": "Open in SAML 2.0 & OIDC SSO Viewer",
+        "category": "SAML 2.0 & OIDC SSO Viewer",
+        "icon": "$(shield)"
+      },
+      {
+        "command": "zovoSamloidc.openSample",
+        "title": "Open the Sample SAML Metadata",
+        "category": "SAML 2.0 & OIDC SSO Viewer"
+      },
+      {
+        "command": "zovoSamloidc.openWalkthrough",
+        "title": "Get Started",
+        "category": "SAML 2.0 & OIDC SSO Viewer"
+      },
+      {
+        "command": "zovoSamloidc.moreViewers",
+        "title": "More free tools by Zovo",
+        "category": "SAML 2.0 & OIDC SSO Viewer"
+      },
+      {
+        "command": "zovoSamloidc.supportDeveloper",
+        "title": "Support the developer",
+        "category": "SAML 2.0 & OIDC SSO Viewer"
+      },
+      {
+        "command": "zovoSamloidc.auditSso",
+        "title": "Audit SAML and OIDC security (Pro, 1 free try)",
+        "category": "SAML 2.0 & OIDC SSO Viewer"
+      },
+      {
+        "command": "zovoSamloidc.diffSso",
+        "title": "Compare two SSO configs (Pro, 1 free try)",
+        "category": "SAML 2.0 & OIDC SSO Viewer"
+      },
+      {
+        "command": "zovoSamloidc.exportSsoInventory",
+        "title": "Export SSO certificate inventory (Pro, 1 free try)",
+        "category": "SAML 2.0 & OIDC SSO Viewer"
+      },
+      {
+        "command": "zovoSamloidc.zovoPro.auditSso",
+        "title": "Zovo Pro: Audit SAML and OIDC security"
+      },
+      {
+        "command": "zovoSamloidc.zovoPro.diffSso",
+        "title": "Zovo Pro: Compare two SSO configs"
+      },
+      {
+        "command": "zovoSamloidc.zovoPro.exportSsoInventory",
+        "title": "Zovo Pro: Export SSO certificate inventory"
+      },
+      {
+        "command": "zovoSamloidc.zovoTitle.auditSso",
+        "title": "Zovo Pro: Audit SAML and OIDC security"
+      },
+      {
+        "command": "zovoSamloidc.zovoTitle.diffSso",
+        "title": "Zovo Pro: Compare two SSO configs"
+      },
+      {
+        "command": "zovoSamloidc.zovoTitle.exportSsoInventory",
+        "title": "Zovo Pro: Export SSO certificate inventory"
+      },
+      {
+        "command": "zovoSamloidc.getPro",
+        "title": "Get Zovo Pro (USD 19 once, all Zovo extensions)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoSamloidc.payWithPayPal",
+        "title": "Pay for Zovo Pro with PayPal (USD 19, team of 5 USD 59)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoSamloidc.unlockWithSponsors",
+        "title": "I already paid: activate with GitHub Sponsors",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoSamloidc.enterLicenseKey",
+        "title": "Enter Zovo Pro license key",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoSamloidc.removeLicense",
+        "title": "Remove Zovo Pro from this editor",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoSamloidc.payByCard",
+        "title": "Pay for Zovo Pro by card (USD 19)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoSamloidc.enterKey",
+        "title": "Enter a key",
+        "category": "Zovo Pro"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "zovoSamloidc.zovoTitle.auditSso",
+          "when": "activeCustomEditorId == 'zovo-samloidc.viewer' && config.zovoSamloidc.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoSamloidc.zovoTitle.diffSso",
+          "when": "activeCustomEditorId == 'zovo-samloidc.viewer' && config.zovoSamloidc.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoSamloidc.zovoTitle.exportSsoInventory",
+          "when": "activeCustomEditorId == 'zovo-samloidc.viewer' && config.zovoSamloidc.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "zovoSamloidc.openWith",
+          "when": "resourceFilename =~ /((saml|idp-metadata|sp-metadata|federationmetadata).*\\.xml|(openid-configuration|jwks).*\\.json)$/i && !explorerResourceIsFolder",
+          "group": "navigation@9"
+        },
+        {
+          "command": "zovoSamloidc.zovoPro.auditSso",
+          "when": "resourceFilename =~ /((saml|idp-metadata|sp-metadata|federationmetadata).*\\.xml|(openid-configuration|jwks).*\\.json)$/i && !explorerResourceIsFolder && config.zovoSamloidc.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoSamloidc.zovoPro.diffSso",
+          "when": "resourceFilename =~ /((saml|idp-metadata|sp-metadata|federationmetadata).*\\.xml|(openid-configuration|jwks).*\\.json)$/i && !explorerResourceIsFolder && config.zovoSamloidc.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoSamloidc.zovoPro.exportSsoInventory",
+          "when": "resourceFilename =~ /((saml|idp-metadata|sp-metadata|federationmetadata).*\\.xml|(openid-configuration|jwks).*\\.json)$/i && !explorerResourceIsFolder && config.zovoSamloidc.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "commandPalette": [
+        { "command": "zovoSamloidc.auditSso", "when": "config.zovoSamloidc.showProTools" },
+        { "command": "zovoSamloidc.diffSso", "when": "config.zovoSamloidc.showProTools" },
+        { "command": "zovoSamloidc.exportSsoInventory", "when": "config.zovoSamloidc.showProTools" },
+        { "command": "zovoSamloidc.zovoPro.auditSso", "when": "false" },
+        { "command": "zovoSamloidc.zovoPro.diffSso", "when": "false" },
+        { "command": "zovoSamloidc.zovoPro.exportSsoInventory", "when": "false" },
+        { "command": "zovoSamloidc.zovoTitle.auditSso", "when": "false" },
+        { "command": "zovoSamloidc.zovoTitle.diffSso", "when": "false" },
+        { "command": "zovoSamloidc.zovoTitle.exportSsoInventory", "when": "false" }
+      ]
+    },
+    "configuration": {
+      "title": "SAML 2.0 & OIDC SSO Viewer",
+      "properties": {
+        "zovoSamloidc.maxFileMB": {
+          "type": "number",
+          "default": 16,
+          "minimum": 1,
+          "maximum": 128,
+          "description": "SSO files up to this size open in SAML 2.0 & OIDC SSO Viewer."
+        },
+        "zovoSamloidc.pageSize": {
+          "type": "number",
+          "default": 100,
+          "minimum": 20,
+          "maximum": 500,
+          "description": "Parsed SSO entries, certificates and findings shown on one page."
+        },
+        "zovoSamloidc.showProTools": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the Zovo Pro tools (SSO security audit, SSO config diff and certificate inventory export) in the Command Palette, the Explorer menu, the editor title menu and the viewer toolbar. Everything free stays visible."
+        },
+        "zovoSamloidc.askForRating": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ask once for a store rating after 3 SSO files open without an error across 2 days. Choosing No thanks never asks again. Nothing is sent anywhere."
+        },
+        "zovoSamloidc.showSupportLinks": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the small Rate, More free tools and Zovo Pro links at the bottom of the viewer. Nothing is sent anywhere."
+        },
+        "zovo.samloidc.trial.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the 7-day Zovo Pro trial button in the Pro panel."
+        }
+      }
+    },
+    "walkthroughs": [
+      {
+        "id": "zovoSamloidc.start",
+        "title": "Get started with SAML 2.0 & OIDC SSO Viewer",
+        "description": "Inspect SAML 2.0 XML metadata, OIDC discovery JSON and JWKS files offline in VS Code.",
+        "steps": [
+          {
+            "id": "open",
+            "title": "Open a SAML or OIDC file",
+            "description": "Click a SAML metadata XML, openid-configuration.json or jwks.json file in the Explorer, or run Open in SAML 2.0 & OIDC SSO Viewer.\n[Open the sample SAML metadata](command:zovoSamloidc.openSample)",
+            "media": {
+              "image": "images/screenshot.png",
+              "altText": "A SAML 2.0 metadata file open in the viewer showing endpoints, X.509 certificates, expiry dates and security findings."
+            },
+            "completionEvents": [
+              "onCommand:zovoSamloidc.openSample"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node scripts/test.js",
+    "package": "npx -y @vscode/vsce@3 package --no-dependencies"
+  },
+  "sponsor": {
+    "url": "https://github.com/sponsors/theluckystrike/sponsorships?tier_id=679878"
+  }
+}
